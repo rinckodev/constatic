@@ -3,7 +3,6 @@
 	"compilerOptions": {
 		"strict": true,
 		"verbatimModuleSyntax": true,
-		"esModuleInterop": true,
 		"forceConsistentCasingInFileNames": true,
 		"skipLibCheck": true,
 		"resolveJsonModule": true,

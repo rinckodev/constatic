@@ -1,4 +1,4 @@
-import { $, Glob } from "bun";
+import { Glob } from "bun";
 import { styleText } from "node:util";
 
 interface BuildOptions {
@@ -22,7 +22,9 @@ export async function build(options: BuildOptions = {}) {
         target: "node",
         splitting: false,
         external: ["*"],
-        format: "esm" 
+        format: "esm",
+        dts: !options.disableTypes,
+        check: true
     });
     
     console.log(result.outputs
@@ -37,9 +39,4 @@ export async function build(options: BuildOptions = {}) {
     )
     console.log();
     console.log(styleText("green", "✔ Project compiled"))
-
-    if (!(options.disableTypes??false)){
-        await $`bun run typegen`.quiet();
-        console.log(styleText("blue", "✔ DTS generated successfully!"));
-    }
 }

@@ -1,4 +1,4 @@
-import type { ButtonInteraction, CacheType, ChannelSelectMenuInteraction, ChatInputCommandInteraction, MentionableSelectMenuInteraction, MessageContextMenuCommandInteraction, ModalMessageModalSubmitInteraction, ModalSubmitInteraction, RoleSelectMenuInteraction, StringSelectMenuInteraction, UserContextMenuCommandInteraction, UserSelectMenuInteraction } from "discord.js";
+import type { ButtonInteraction, CacheType, ChannelSelectMenuInteraction, ChatInputCommandInteraction, MentionableSelectMenuInteraction, MenuActionItemInteraction, MessageContextMenuCommandInteraction, ModalMessageModalSubmitInteraction, ModalSubmitInteraction, RoleSelectMenuInteraction, StringSelectMenuInteraction, UserContextMenuCommandInteraction, UserSelectMenuInteraction } from "discord.js";
 import { type InferRouteParams } from "rou3";
 import type { NotEmptyArray, Prettify, UniqueArray } from "../../utils/types.js";
 import type { WithCustomId } from "./emit.js";
@@ -15,6 +15,7 @@ export enum ResponderType {
     ChatInput = "command.chat.input",
     UserContextMenu = "command.context.user",
     MessageContextMenu = "command.context.message",
+    MenuActionItem="menu.action.item"
 }
 
 export type ResponderInteraction<Type extends ResponderType, Cache extends CacheType> = {
@@ -29,6 +30,7 @@ export type ResponderInteraction<Type extends ResponderType, Cache extends Cache
     [ResponderType.ChatInput]: WithCustomId<ChatInputCommandInteraction<Cache>>,
     [ResponderType.UserContextMenu]: WithCustomId<UserContextMenuCommandInteraction<Cache>>,
     [ResponderType.MessageContextMenu]: WithCustomId<MessageContextMenuCommandInteraction<Cache>>,
+    [ResponderType.MenuActionItem]: WithCustomId<MenuActionItemInteraction<Cache>>,
 }[Type];
 
 type ResolveParams<Path extends string, Parsed> = Prettify<
