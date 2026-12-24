@@ -1,6 +1,6 @@
 {
   "name": "@constatic/base",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Library with structures and functions for creating modern Discord applications.",
   "license": "MIT",
   "type": "module",
@@ -64,6 +64,7 @@
   },
   "scripts": {
     "build": "bun run ./build.ts",
+    "postbuild": "tsc",
     "prepublish": "bun run build",
     "dev": "bun run ./demo/index.ts"
   },

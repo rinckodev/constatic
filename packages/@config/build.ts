@@ -1,10 +1,7 @@
 import { Glob } from "bun";
 import { styleText } from "node:util";
 
-interface BuildOptions {
-    disableTypes?: boolean;
-}
-export async function build(options: BuildOptions = {}) {
+export async function build() {
     const entrypoints = await Array.fromAsync(
         new Glob("./src/**/*.ts").scan()
     );
@@ -23,7 +20,6 @@ export async function build(options: BuildOptions = {}) {
         splitting: false,
         external: ["*"],
         format: "esm",
-        dts: !options.disableTypes,
         check: true
     });
     
