@@ -45,6 +45,7 @@ export class ResponderManager extends BaseManager {
             interaction.isRoleSelectMenu() ? ResponderType.RoleSelect :
             interaction.isUserSelectMenu() ? ResponderType.UserSelect :
             interaction.isMentionableSelectMenu() ? ResponderType.MentionableSelect :
+            interaction.isMenuActionItem() ? ResponderType.MenuActionItem :
             interaction.isModalSubmit() && interaction.isFromMessage() ? ResponderType.ModalComponent :
             interaction.isModalSubmit() ? ResponderType.Modal : undefined;
     };

@@ -1,4 +1,4 @@
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, type InteractionReplyOptions } from "discord.js";
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder, MenuActionItemBuilder, MenuActionItemStyle, OverflowMenuBuilder, OverflowMenuGroupBuilder, type InteractionReplyOptions } from "discord.js";
 
 export function demoPanelMenu<R>(): R {
     const customId = (ctx: string) => `/demo/panel/${ctx}`;
@@ -94,7 +94,24 @@ export function demoPanelMenu<R>(): R {
         }),
     );
 
-    const row5 = new ActionRowBuilder<ButtonBuilder>().addComponents(
+    const overflowmenu = new OverflowMenuBuilder()
+        .addGroups(new OverflowMenuGroupBuilder()
+            .setLabel("Test")
+            .addComponents(
+                new MenuActionItemBuilder()
+                    .setCustomId("overflow/test/1")
+                    .setLabel("Overflow action 01")
+                    .setStyle(MenuActionItemStyle.Default)
+                    .setEmoji({ name: "🧪" }),
+                new MenuActionItemBuilder()
+                    .setCustomId("overflow/test/2")
+                    .setLabel("Overflow action 02")
+                    .setStyle(MenuActionItemStyle.Default)
+                    .setEmoji({ name: "💚" }),
+            )
+        )
+
+    const row5 = new ActionRowBuilder<ButtonBuilder | OverflowMenuBuilder>().addComponents(
         new ButtonBuilder({
             customId: customId(`multi/${Date.now()}/static/${Math.random()}`),
             label: "1",
@@ -105,6 +122,7 @@ export function demoPanelMenu<R>(): R {
             label: "2",
             style: ButtonStyle.Secondary,
         }),
+        overflowmenu
     );
 
     const container = new ContainerBuilder()
