@@ -52,13 +52,9 @@
     "constants.json": "emojis.json, emojis.dev.json",
     "package.json": "*lock.json, *.lock, *lock.yaml, *.lockb, *config.json, *config.ts, .eslintrc.json, .gitignore, biome.json, .nvmrc"
   },
-  "js/ts.suggest.autoImports": true,
   "window.title": "${rootName}${separator}",
   "files.autoSave": "afterDelay",
-  "typescript.experimental.expandableHover": true,
-  "files.readonlyInclude": {
-    "src/discord/base/**": true
-  },
+  "js/ts.suggest.autoImports": true,
   "editor.codeActionsOnSave": {
     "source.addMissingImports.ts": "explicit",
     "source.organizeImports": "explicit",
