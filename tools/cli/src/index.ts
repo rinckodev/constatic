@@ -15,5 +15,4 @@ if (process.versions.node < REQ_VERSION){
     console.log(`  Your node version: ${ck.gray(process.versions.node)}`);
     process.exit(1);
 }
-
 runMain(mainCommand, { showUsage });

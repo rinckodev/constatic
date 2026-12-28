@@ -144,7 +144,6 @@ export async function initBotAction(data: InitBotActionData) {
         merge(templatePkg, bunPkgJson);
         templatePkg.devDependencies ??= {}
         delete templatePkg.devDependencies["tsx"];
-        delete templatePkg.devDependencies["@types/node"];
     }
 
     await json.write(distJoin("package.json"), templatePkg);
