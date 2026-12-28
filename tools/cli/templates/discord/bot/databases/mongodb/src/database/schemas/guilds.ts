@@ -1,4 +1,4 @@
-import type { Db, WithId } from "mongodb";
+import type { Db, FindOneAndUpdateOptions, UpdateFilter, WithId } from "mongodb";
 
 export interface GuildData {
     id: string;
@@ -18,12 +18,23 @@ export function createGuildModel(db: Db){
             const result = await collection.insertOne(data);
             return {...data, _id: result.insertedId }
         },
-        async get(id: string): Promise<WithId<GuildData>> {
+        async get(id: string, options: FindOneAndUpdateOptions = {}): Promise<WithId<GuildData>> {
             const data = await collection.findOneAndUpdate(
                 { id }, { $setOnInsert: { id } },
-                { upsert: true, returnDocument: "after" }
+                { upsert: true, returnDocument: "after", ...options }
             );
             return data!;
+        },
+        async patch(
+            id: string, 
+            data: UpdateFilter<GuildData>, 
+            options: FindOneAndUpdateOptions = {}
+        ){
+            const result = await collection.findOneAndUpdate(
+                { id }, { ...data, $setOnInsert: { id } },
+                { returnDocument: "after", ...options }
+            )
+            return result!;
         }
     })
 }

@@ -1,4 +1,4 @@
-import type { GuildMember } from "discord.js";
+import type { FindOneAndUpdateOptions, GuildMember } from "discord.js";
 import type { Db, WithId } from "mongodb";
 
 export interface MemberData {
@@ -16,11 +16,11 @@ export function createMemberModel(db: Db){
             const result = await collection.insertOne(data);
             return {...data, _id: result.insertedId }
         },
-        async get(member: Pick<GuildMember, "id" | "guild">): Promise<WithId<MemberData>> {
+        async get(member: Pick<GuildMember, "id" | "guild">, options: FindOneAndUpdateOptions = {}): Promise<WithId<MemberData>> {
             const query = { id: member.id, guildId: member.guild.id };
             const data = await collection.findOneAndUpdate(
                 query, { $setOnInsert: query },
-                { upsert: true, returnDocument: "after" }
+                { upsert: true, returnDocument: "after", ...options }
             )
             return data!;
         }

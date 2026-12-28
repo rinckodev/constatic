@@ -1,7 +1,7 @@
 {
     "main": "src/index.ts",
     "scripts": {
-      "check": "tsc --noEmit && echo ✔ Ok",
+      "check": "bun check",
       "build": "tsc",
       "dev": "bun --env-file=.env ./src/index.ts",
       "dev:dev": "bun --env-file=.env.dev ./src/index.ts",
@@ -11,7 +11,6 @@
       "start:dev": "bun --env-file=.env.dev ."
     },
     "devDependencies": {
-      "@types/bun": "^1.2.10",
-      "typescript": "5.7.2"
+      "@types/bun": "^1.2.10"
     }
   }

@@ -19,7 +19,7 @@
         ],
         "packageJson": {
           "dependencies": {
-            "mongodb": "^7.2.0"
+            "mongodb": "^8.0.0"
           }
         },
         "isORM": false
