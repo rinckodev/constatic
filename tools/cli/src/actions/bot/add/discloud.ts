@@ -24,7 +24,7 @@ export async function addBotDiscloudAction(props: Props) {
         path.join(dir, "discloud.config.txt"),
         join(dist, "discloud.config")
     );
-    if (program.runtime.isBun()) {
+    if (program.runtime.useBun()) {
         await program.fs.copy(
             path.join(dir, "Dockerfile"),
             join(dist, "Dockerfile")

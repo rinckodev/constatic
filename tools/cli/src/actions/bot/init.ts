@@ -94,7 +94,7 @@ export async function initBotAction(data: InitBotActionData) {
     )
 
     if (data.extras?.includes("discloud")) {
-        const dir = templateJoin("extras", program.runtime.isBun() ? "bun" : "discloud");
+        const dir = templateJoin("extras", program.runtime.useBun() ? "bun" : "discloud");
         await copy(
             path.join(dir, "discloud.ignore.txt"),
             distJoin(".discloudignore")
@@ -107,7 +107,7 @@ export async function initBotAction(data: InitBotActionData) {
         await discloudFile.read();
 
         discloudFile.set("NAME", templatePkg.name);
-        if (program.runtime.isBun()) {
+        if (program.runtime.useBun()) {
             discloudFile.set("MAIN", "Dockerfile")
             await copy(
                 path.join(dir, "Dockerfile"),
@@ -137,7 +137,7 @@ export async function initBotAction(data: InitBotActionData) {
         });
     }
 
-    if (program.runtime.isBun()) {
+    if (program.runtime.useBun()) {
         const bunPkgJson = await readPackageJSON(
             templateJoin("extras", "bun/package.json")
         );

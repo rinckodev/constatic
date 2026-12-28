@@ -15,6 +15,9 @@ export const programRuntime = Object.freeze({
         }
         return "npm" as const;
     },
+    useBun(){
+        return this.agent() === "bun";
+    },
     agentRun(cwd: string, ...args: string[]) {
         return new Promise<ResultType<number>>(resolve => {
             const child = spawn(this.agent(), args, {
