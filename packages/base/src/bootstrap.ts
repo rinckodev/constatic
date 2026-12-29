@@ -57,6 +57,12 @@ export interface BootstrapOptions extends CustomClientOptions {
      * - Define a `string` path to activate and customize the file output
      */
     generateImportsFile?: boolean | string;
+
+    /**
+     * Disables automatic loading of modules during initialization.
+     * @default false
+     */
+    disableAutoLoadModules?: boolean;
 }
 
 /**
@@ -100,11 +106,13 @@ export async function bootstrap(options: BootstrapOptions) {
         await options.beforeLoad(client);
     }
 
-    const imports = await loadModules(options.meta, [
-        "./discord/**/*.{js,ts,jsx,tsx}",
-        "!./discord/index.{js,ts,jsx,tsx}",
-        ...options.modules??[]
-    ]);
+    const imports = options.disableAutoLoadModules
+        ? []
+        : await loadModules(options.meta, [
+            "./discord/**/*.{js,ts,jsx,tsx}",
+            "!./discord/index.{js,ts,jsx,tsx}",
+            ...options.modules??[]
+        ]);
     if (options.loadLogs??true){
         app.printLogs();
     }
