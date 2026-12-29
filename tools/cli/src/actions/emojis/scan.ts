@@ -18,7 +18,7 @@ export async function emojisScanAction(dirpath: string) {
         const ext = extname(filepath);
         const name = basename(filepath, ext);
         const data = await readFile(filepath, { encoding: "base64" });
-        const base64 = `data:image/${ext.slice(1)};base64,${data}`;
+        const image = `data:image/${ext.slice(1)};base64,${data}`;
         const emojiName = name.trim()
             .replaceAll(" ", "_")
             .replaceAll("-", "_")
@@ -27,7 +27,7 @@ export async function emojisScanAction(dirpath: string) {
             .join("_")
             .toLowerCase();
 
-        return { base64, name: emojiName }
+        return { image, name: emojiName }
     }));
 
     for(const p of promises){

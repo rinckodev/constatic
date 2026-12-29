@@ -27,7 +27,7 @@ async function fetchEmojis(id: string, token: string) {
 
 export interface UploadEmojisData {
     name: string;
-    base64: string;
+    image: string;
 }
 async function uploadEmoji(
     token: DiscordBotToken, 
@@ -36,7 +36,10 @@ async function uploadEmoji(
     const url = `${DISCORD_API_URL}/applications/${token.id}/emojis`;
     const response = await fetch(url, {
         method: "POST",
-        headers: { Authorization: `Bot ${token.token}` },
+        headers: { 
+            Authorization: `Bot ${token.token}`,
+            "Content-Type": "application/json"
+        },
         body: JSON.stringify(data)
     });
     if (!response.ok){
